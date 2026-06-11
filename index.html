@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#0f0f0f" />
+<title>Bloque Sovietico</title>
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="icon" type="image/svg+xml" href="icon.svg" />
+<link rel="apple-touch-icon" href="icon.svg" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-mark"></span>
+      <span class="brand-text">Bloque Sovietico</span>
+    </div>
+    <button id="resetBtn" class="ghost-btn" title="Reiniciar progreso">Reiniciar</button>
+  </div>
+</header>
+
+<main id="app">
+
+  <!-- ========== HOY ========== -->
+  <section class="view" data-view="hoy">
+    <div class="hero">
+      <div class="hero-day" id="heroDay">Dia 1</div>
+      <div class="hero-week" id="heroWeek">Semana 1 - Acumulacion</div>
+      <h1 id="heroSession">Sesion A</h1>
+      <p class="hero-sub" id="heroSub">Tecnica y potencia - 110 min</p>
+      <button id="startBtn" class="primary-btn">Abrir sesion de hoy</button>
+      <button id="completeBtn" class="secondary-btn">Marcar dia como completado</button>
+    </div>
+
+    <div class="card">
+      <h2>Progreso del bloque</h2>
+      <div class="progress-wrap">
+        <div class="progress-bar"><div id="progressFill"></div></div>
+        <div class="progress-text"><span id="progressText">0 de 14 dias</span></div>
+      </div>
+      <div class="day-grid" id="dayGrid"></div>
+    </div>
+
+    <div class="card">
+      <h2>Recordatorio diario</h2>
+      <ul class="bullets">
+        <li><strong>Pies primero</strong> siempre: 10 min antes de cualquier impacto.</li>
+        <li><strong>Aterrizaje suave</strong> en cuerda: 2-3 cm, antepie, talon que besa el suelo.</li>
+        <li><strong>Senales de alarma:</strong> dolor en arco, cara interna de tobillo o espinilla que persiste al dia siguiente -> reducir cuerda 50% y reemplazar con sombra de alta intensidad.</li>
+        <li><strong>Domingo es sagrado:</strong> la adaptacion ocurre descansando.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ========== PLAN ========== -->
+  <section class="view hidden" data-view="plan">
+    <div class="card">
+      <h1>Calendario - 14 dias</h1>
+      <p class="muted">Semana 1 acumula volumen a intensidad media. Semana 2 reduce volumen y sube intensidad, terminando en descarga.</p>
+      <div class="calendar">
+        <div class="cal-col">
+          <h3>Semana 1 - Acumulacion</h3>
+          <ul class="cal-list" id="calWeek1"></ul>
+        </div>
+        <div class="cal-col">
+          <h3>Semana 2 - Intensificacion + descarga</h3>
+          <ul class="cal-list" id="calWeek2"></ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Estructura comun de toda sesion</h2>
+      <table class="phase-table">
+        <thead><tr><th>Fase</th><th>Duracion</th><th>Contenido</th></tr></thead>
+        <tbody>
+          <tr><td>0. Pies primero</td><td>10 min</td><td>Bloque de fortalecimiento del pie (pie corto, toalla, banda en inversion, talones). Funciona como pre-activacion y protege el arco antes del impacto.</td></tr>
+          <tr><td>1. Calentamiento</td><td>15-20 min</td><td>Movilidad articular de tobillos, caderas, columna y hombros + cuerda progresiva.</td></tr>
+          <tr><td>2. Principal SFP</td><td>35-50 min</td><td>Sombra tecnica, banda elastica, footwork, trabajo en pareja especifico.</td></tr>
+          <tr><td>3. Principal OFP</td><td>25-35 min</td><td>Balon medicinal, calistenia, core, pesas de pierna.</td></tr>
+          <tr><td>4. Vuelta a la calma</td><td>10-15 min</td><td>Trote muy suave o caminata + estiramiento, con enfasis en pantorrillas, soleo y planta del pie.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div id="sessionsContainer"></div>
+  </section>
+
+  <!-- ========== TECNICA ========== -->
+  <section class="view hidden" data-view="tecnica">
+    <div class="card intro-card">
+      <h1>Manual tecnico</h1>
+      <p class="muted">Como ejecutar y por que. Lealo antes del dia 1 y vuelva a el cada vez que un ejercicio se sienta raro: en la escuela sovietica, repetir mal mil veces solo automatiza el error.</p>
+    </div>
+    <div id="exercisesContainer"></div>
+  </section>
+
+  <!-- ========== MAS ========== -->
+  <section class="view hidden" data-view="mas">
+
+    <div class="card">
+      <h1>Filosofia del bloque</h1>
+      <p>La escuela sovietica de boxeo se construyo sobre ciencia deportiva, no sobre intuicion. Sus pilares:</p>
+      <ul class="bullets">
+        <li><strong>Tecnica antes que fuerza.</strong> Alto volumen de repeticion consciente de golpes rectos (jab y cruzado), trabajo de distancia larga y pivotes. La potencia es consecuencia de la mecanica, no de apretar mas fuerte.</li>
+        <li><strong>El paso pendular (mayatnik).</strong> Balanceo ritmico del peso entre ambas piernas que permite entrar y salir de la distancia constantemente. Es la firma del estilo (Bivol es un ejemplo moderno). Se entrena todos los dias del bloque.</li>
+        <li><strong>OFP y SFP.</strong> Preparacion Fisica General (calistenia, balon medicinal, core, movilidad) y Preparacion Fisica Especial (sombra, banda, footwork). Cada sesion contiene ambas.</li>
+        <li><strong>Periodizacion ondulante (Matveyev).</strong> Semana 1 acumula volumen a intensidad media; semana 2 reduce volumen y sube intensidad, terminando en descarga. Asi se provoca la supercompensacion al cierre del bloque.</li>
+        <li><strong>Trabajo en pareja.</strong> Los gimnasios sovieticos entrenaban en grupo: pases de balon medicinal, sombra en espejo, juegos de reaccion y toques.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h1>Supercompensacion: el motor del plan</h1>
+      <p>Formalizado por el bioquimico sovietico Nikolai Yakovlev. El ciclo es: <em>estimulo (entrenamiento) -> fatiga -> recuperacion -> adaptacion por encima del nivel inicial</em>. Si el siguiente estimulo fuerte llega durante la fase de adaptacion, el rendimiento sube escalon a escalon; si llega durante la fatiga, se acumula desgaste y el rendimiento baja.</p>
+      <h3>Aplicacion practica</h3>
+      <ul class="bullets">
+        <li>Los dias de carga alta (A y D) nunca son consecutivos: siempre los sigue un dia medio o ligero.</li>
+        <li>El domingo es descanso total obligatorio: es el dia donde ocurre la adaptacion, no un dia perdido.</li>
+        <li>La semana 2 termina con una mini-descarga (sabado al 70%) para llegar al pico de forma.</li>
+      </ul>
+      <p class="callout"><strong>Regla de oro:</strong> si un dia ligero se convierte en dia duro, se rompe el ciclo y el bloque deja de funcionar. La disciplina sovietica tambien es disciplina para descansar.</p>
+    </div>
+
+    <div class="card">
+      <h1>Adaptaciones por pie plano</h1>
+      <p>El pie plano reduce la capacidad del arco para absorber impacto, sobrecargando el tendon tibial posterior, las espinillas y las rodillas. No impide entrenar boxeo, pero exige tres ajustes integrados en el plan:</p>
+      <ol class="numbered">
+        <li><strong>Gestion del impacto en la cuerda.</strong> Rondas mas cortas al inicio (2 min en vez de 3), progresion gradual, aterrizaje suave sobre el antepie dejando que el talon roce el suelo, y nada de dobles saltos en este bloque. Saltar sobre superficie con algo de amortiguacion (madera, caucho o cesped firme; evitar concreto puro) y usar calzado con buen soporte de arco o plantillas si las tienen.</li>
+        <li><strong>Bloque diario de fortalecimiento del pie (10 min).</strong> Ejercicio de pie corto, arrugar toalla con los dedos, elevaciones de talon con enfasis en la bajada lenta, e inversion del pie con banda elastica para fortalecer el tibial posterior.</li>
+        <li><strong>Senales de alarma.</strong> Dolor en arco, cara interna del tobillo o espinillas que persiste al dia siguiente = reducir cuerda 50% esa semana y reemplazar por sombra de alta intensidad. Si el dolor continua, consultar profesional.</li>
+      </ol>
+      <p>Las pesas de pierna se usan solo para trabajo lento y controlado (footwork pausado y fortalecimiento acostado). Nunca para saltar cuerda ni lanzar golpes rapidos.</p>
+    </div>
+
+    <div class="card">
+      <h1>Recuperacion: donde se gana el bloque</h1>
+      <ul class="bullets">
+        <li><strong>Sueno:</strong> 7-8 horas. Sin sueno no hay supercompensacion, solo acumulacion de fatiga.</li>
+        <li><strong>Hidratacion:</strong> agua antes, durante y despues; no esperar a tener sed.</li>
+        <li><strong>Comida:</strong> algo con proteina y carbohidrato dentro de las 2 horas posteriores a la sesion.</li>
+        <li><strong>Pies:</strong> al final del dia, 2-3 min rodando la planta sobre una botella o pelota pequena. Si hay cansancio en el arco, elevar los pies 10 min.</li>
+        <li><strong>Autoevaluacion diaria (1-10):</strong> calidad de sueno, dolor muscular, dolor en pies/espinillas, motivacion. Si dos o mas bajan de 5 dos dias seguidos, convertir el siguiente dia en Sesion C aunque toque A o D.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>Autoevaluacion de hoy</h2>
+      <div class="self-eval">
+        <label>Sueno <input type="range" min="1" max="10" value="7" data-eval="sueno"></label>
+        <label>Dolor muscular <input type="range" min="1" max="10" value="7" data-eval="dolor"></label>
+        <label>Pies/espinillas <input type="range" min="1" max="10" value="7" data-eval="pies"></label>
+        <label>Motivacion <input type="range" min="1" max="10" value="7" data-eval="motivacion"></label>
+        <div class="eval-output" id="evalOutput">Promedio: 7.0/10</div>
+        <button id="saveEval" class="secondary-btn">Guardar evaluacion del dia</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h1>Despues del dia 14</h1>
+      <p>Tomar 2 dias suaves (tipo Sesion C o descanso) y reevaluar: si la cuerda se siente mas facil, las combinaciones mas fluidas y los pies sin molestias, el bloque cumplio. El siguiente bloque puede subir las rondas de cuerda a 3 min completos y reintroducir progresivamente saltos mas dinamicos, siempre con la regla del aterrizaje suave.</p>
+    </div>
+
+    <p class="disclaimer">Este plan es una guia general y no sustituye la valoracion de un medico deportivo o fisioterapeuta, especialmente por la condicion de pie plano.</p>
+  </section>
+
+</main>
+
+<nav class="tabbar">
+  <button class="tab active" data-tab="hoy">
+    <span class="tab-icon">●</span>
+    <span class="tab-label">Hoy</span>
+  </button>
+  <button class="tab" data-tab="plan">
+    <span class="tab-icon">▦</span>
+    <span class="tab-label">Plan</span>
+  </button>
+  <button class="tab" data-tab="tecnica">
+    <span class="tab-icon">◆</span>
+    <span class="tab-label">Tecnica</span>
+  </button>
+  <button class="tab" data-tab="mas">
+    <span class="tab-icon">≡</span>
+    <span class="tab-label">Mas</span>
+  </button>
+</nav>
+
+<!-- ========== SESSION MODAL ========== -->
+<div id="modal" class="modal hidden">
+  <div class="modal-backdrop"></div>
+  <div class="modal-sheet">
+    <button class="modal-close" id="modalClose">✕</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script>
+  // No registrar SW dentro del WebView empaquetado en APK
+  // (el wrapper sirve desde appassets.androidplatform.net y no lo necesita).
+  if ('serviceWorker' in navigator && location.hostname !== 'appassets.androidplatform.net') {
+    window.addEventListener('load', () => {
+      try {
+        navigator.serviceWorker.register('sw.js').catch(() => {});
+      } catch (_) {}
+    });
+  }
+</script>
+</body>
+</html>

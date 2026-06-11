@@ -1,0 +1,22 @@
+# Android build outputs
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/captures/
+android/.idea/
+android/*.iml
+
+# Keystore - JAMAS commitear
+*.jks
+*.keystore
+!android/app/src/main/res/**/*.keystore
+
+# IDE
+.vscode/
+.idea/
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db
